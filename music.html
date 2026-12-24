@@ -58,6 +58,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-al
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;scroll-margin-top:70px}#player{grid-template-columns:1fr}
 #jump{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:6;box-shadow:0 4px 18px #0005}}
 @media(max-width:600px){nav .opt{display:none}nav .name{font-size:18px}.hero>div{padding:28px 18px}.hero p{font-size:18px}form .gold{padding:12px 18px}.bar label{margin-left:0}.grid{grid-template-columns:1fr}}
+@media(max-width:600px){#player{margin:0 -18px;padding:0 0 22px;border-radius:0;gap:18px}#screen{border-radius:0}#now{padding:0 18px}}
 </style></head><body>
 <nav><div><a class="name" href="/">The Daily Watch</a><a class="opt" href="/">Today’s issue</a><a class="opt" href="/issues">Past issues</a><a class="here" href="/music" aria-current="page">Music Videos</a></div></nav>
 <header class="hero"><div><h1>Bible Music Videos</h1><p>Watch the Scriptures, word for word, set to music. Search for a passage or build your own playlist.</p>
@@ -109,9 +110,9 @@ function load(){const id=queue[at];if(ready)return yt.loadVideoById(id);if(yt)re
    onStateChange:e=>{if(e.data==1)bad=0;if(e.data==0&&!$('#player').hidden&&at<queue.length-1)play(queue,at+1,true)},
    onError:()=>{if(++bad<queue.length&&at<queue.length-1)play(queue,at+1,true);else note('This video can’t play here. Try Watch on YouTube.')}}})};
  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{yt=0;s.remove();note('The video player didn’t load. Check your connection, or try Watch on YouTube.')};document.head.append(s)}
-const note=t=>{const n=$('#note');if(n)n.textContent=t};
+const note=t=>{const n=$('#note');if(n){n.textContent=t;$('#away').hidden=false}};
 function play(a,i=0,quiet){queue=a;at=i;const v=by(a[i]),n=a[i+1]&&by(a[i+1]);
- $('#player').hidden=false;$('#now').innerHTML=`<div>${a.length>1?`Video ${i+1} of ${a.length}`:'Now playing'}</div><h2>${esc(v.ref)}</h2><p>${esc(v.t)}${n?'<br>Next: '+esc(n.t):''}</p><div class="btns">${a.length>1?`<button class="line" data-go="-1" ${i?'':'disabled'}>Previous</button><button class="line" data-go="1" ${n?'':'disabled'}>Next</button>`:''}<button class="line" data-copy="/music?v=${v.id}">Copy link</button><a class="line" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">Watch on YouTube</a><button class="line" data-close>Close</button></div><p id="note"></p>`;
+ $('#player').hidden=false;$('#now').innerHTML=`<div>${a.length>1?`Video ${i+1} of ${a.length}`:'Now playing'}</div><h2>${esc(v.ref)}</h2><p>${esc(v.t)}${n?'<br>Next: '+esc(n.t):''}</p><div class="btns">${a.length>1?`<button class="line" data-go="-1" ${i?'':'disabled'}>Previous</button><button class="line" data-go="1" ${n?'':'disabled'}>Next</button>`:''}<button class="line" data-copy="/music?v=${v.id}">Copy link</button><a class="line" id="away" hidden target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.id}">Watch on YouTube</a><button class="line" data-close>Close</button></div><p id="note"></p>`;
  load();if(!quiet)$('#player').scrollIntoView({block:'start'})}
 async function copy(b){const u=location.origin+b.dataset.copy,t=b.textContent;try{await navigator.clipboard.writeText(u);b.textContent='Link copied';setTimeout(()=>b.textContent=t,2000)}catch(e){prompt('Copy this link:',u)}}
 document.onclick=e=>{const b=e.target.closest('button,a[data-play]');if(!b)return;const d=b.dataset;if(b.tagName=='A'){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault()}
