@@ -61,8 +61,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-al
 @media(max-width:600px){nav .opt{display:none}nav .name{font-size:18px}.hero>div{padding:28px 18px}.hero p,.hero .hi{font-size:17px}form .gold{padding:12px 18px}.bar label{margin-left:0}.grid{grid-template-columns:1fr}}
 @media(max-width:600px){#player{margin:0 -18px;padding:0 0 22px;border-radius:0;gap:18px}#screen{border-radius:0}#now{padding:0 18px}}
 </style></head><body>
-<nav><div><a class="name" href="/">The Daily Watch</a><a class="opt" href="/">Today’s issue</a><a class="opt" href="/issues">Past issues</a><a class="here" href="/music" aria-current="page">Music Videos</a></div></nav>
-<header class="hero"><div><a class="line back" href="/">‹ Back to The Daily Watch</a><h1>Bible Music Videos</h1>
+<nav><div><a class="name" href="/">The Daily Watch</a><a class="opt" id="today" href="/">Today’s issue</a><a class="opt" href="/issues">Past issues</a><a class="here" href="/music" aria-current="page">Music Videos</a></div></nav>
+<header class="hero"><div><a class="line back" id="back" href="/">‹ Back to The Daily Watch</a><h1>Bible Music Videos</h1>
 <p class="hi">Welcome to Rapture Music Videos. I turn word-for-word Scripture and Bible stories into music videos so you can listen to and remember God’s Word throughout the day. <a href="https://www.youtube.com/@ronlemayRapture?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a> to catch new videos, or stream the music anytime on <a href="https://open.spotify.com/artist/2XWSTFlHSV5jYXatSOBvwf" target="_blank" rel="noopener">Spotify under Tattoo LeMay</a>. God bless!</p>
 <p>Watch the Scriptures, word for word, set to music. Search for a passage or build your own playlist.</p>
 <form role="search"><input id="q" type="search" aria-label="Search by passage or subject" placeholder="Try “Ezekiel 38 war”"><button class="gold">Search</button></form>
@@ -132,4 +132,9 @@ $('form').onsubmit=e=>{e.preventDefault();q=$('#q').value.trim();draw()};
 $('#q').oninput=()=>{if(!$('#q').value&&q){q='';draw()}};$('#sort').onchange=draw;draw();
 const P=new URLSearchParams(location.search),one=P.get('v'),many=(P.get('list')||'').split(',').filter((x,i,a)=>by(x)&&a.indexOf(x)==i);
 if(one&&by(one))play([one]);else if(many.length)play(many);else if(P.get('q')){q=$('#q').value=P.get('q').trim();draw()}
+
+// Each issue has its own dated address. These links go to the newest one, or back to the issue the reader came from.
+(async()=>{const day=/^\/\d{4}-\d\d-\d\d\/?$/;let from='';try{const r=new URL(document.referrer);if(r.origin===location.origin&&day.test(r.pathname))from=r.pathname}catch{}
+if(from)$('#back').href=from;
+try{const d=new DOMParser().parseFromString(await(await fetch('/')).text(),'text/html'),n=[...d.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(x=>day.test(x)).sort().pop();if(n){$('#today').href=n;if(!from)$('#back').href=n}}catch{}})();
 </script></body></html>
