@@ -20,7 +20,7 @@ nav .here{box-shadow:inset 0 -3px var(--gold)}
 .hero>div{max-width:1180px;margin:auto;padding:40px 18px 38px}
 h1{font:700 clamp(36px,6vw,60px)/1.05 var(--serif);margin:0 0 10px}
 .hero p{font-size:20px;color:#DCEBFA;margin:0 0 24px;max-width:34em}
-.hero .hi{color:#fff;margin-bottom:16px;max-width:40em}.hi a{color:var(--gold);font-weight:600}.listen{display:inline-block;margin-top:16px;font-weight:600}.listen:hover{background:#ffffff1f}
+.hero .hi{color:#fff;margin-bottom:16px;max-width:40em}.hi a{color:var(--gold);font-weight:600}.listen{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 22px 10px 12px;border-radius:999px;background:#1ED760;color:#000;font-weight:700;text-decoration:none}.listen:hover{background:#3BE477}.listen svg{width:30px;height:30px;display:block}
 form{display:flex;gap:10px;max-width:720px}
 form input{flex:1;min-width:0;border:0;border-radius:999px;padding:14px 22px;font-size:18px;color:var(--text);background:#fff}
 .gold{background:var(--gold);color:var(--deep);font-weight:700;border:0;border-radius:999px;padding:12px 24px}
@@ -66,7 +66,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-al
 <p class="hi">Welcome to Rapture Music Videos. I turn word-for-word Scripture and Bible stories into music videos so you can listen to and remember God’s Word throughout the day. <a href="https://www.youtube.com/@ronlemayRapture?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a> to catch new videos, or stream the music anytime on <a href="https://open.spotify.com/artist/2XWSTFlHSV5jYXatSOBvwf" target="_blank" rel="noopener">Spotify under Tattoo LeMay</a>. God bless!</p>
 <p>Watch the Scriptures, word for word, set to music. Search for a passage or build your own playlist.</p>
 <form role="search"><input id="q" type="search" aria-label="Search by passage or subject" placeholder="Try “Ezekiel 38 war”"><button class="gold">Search</button></form>
-<a class="line listen" href="https://open.spotify.com/artist/2XWSTFlHSV5jYXatSOBvwf" target="_blank" rel="noopener">Listen on Spotify</a></div></header>
+<a class="listen" href="https://open.spotify.com/artist/2XWSTFlHSV5jYXatSOBvwf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Listen on Spotify</a></div></header>
 <main><div id="player" hidden><div id="screen"></div><div id="now" aria-live="polite"></div></div>
 <div><div class="bar"><button data-f="all">All</button><button data-f="ot">Old Testament</button><button data-f="nt">New Testament</button><button data-f="rev">Revelation</button>
 <label>Show in <select id="sort"><option value="bible">Bible order</option><option value="new">Newest first</option></select></label></div><div id="out" aria-live="polite"></div></div>
