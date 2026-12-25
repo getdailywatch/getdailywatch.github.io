@@ -3,6 +3,7 @@
 // Any new book of the Bible must also have its number in the BOOKS list just below.
 const BOOKS={Nehemiah:16,Esther:17,Ezekiel:26,Daniel:27,Matthew:40,Luke:42,Romans:45,'1 Thessalonians':52,Revelation:66};
 const VIDEOS=[
+['Abvr3sVsIMY','From That Day Forward',238,'Ezekiel 39:21-29',[['Ezekiel',39,21]],'glory nations judgment israel lord god sword mercy holy spirit'],
 ['2VAU77ZlYyQ','Israel Restored to the Land',238,'Ezekiel 39:21-29',[['Ezekiel',39,21]],'glory nations judgment israel lord god sword mercy holy spirit'],
 ['p0oFELrVYJI','A Triumphant Festival',182,'Ezekiel 39:17-20',[['Ezekiel',39,17]],'lord god beast israel blood horses war'],
 ['EXLltRjujNg','The Burial of Gog',180,'Ezekiel 39:11-16',[['Ezekiel',39,11]],'gog israel lord god city'],
