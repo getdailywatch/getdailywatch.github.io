@@ -3,6 +3,7 @@
 // Any new book of the Bible must also have its number in the BOOKS list just below.
 const BOOKS={Nehemiah:16,Esther:17,Ezekiel:26,Daniel:27,Matthew:40,Luke:42,Romans:45,'1 Thessalonians':52,Revelation:66};
 const VIDEOS=[
+['p0oFELrVYJI','A Triumphant Festival',182,'Ezekiel 39:17-20',[['Ezekiel',39,17]],'lord god beast israel blood horses war'],
 ['EXLltRjujNg','The Burial of Gog',180,'Ezekiel 39:11-16',[['Ezekiel',39,11]],'gog israel lord god city'],
 ['QJ_sN1TgAb0','Gog\'s Armies Destroyed',254,'Ezekiel 39:1-10',[['Ezekiel',39,1]],'gog lord god prince israel fire magog holy nations coming'],
 ['39RkbZhpi8s','Christ on a White Horse',180,'Revelation 19:11-16',[['Revelation',19,11]],'heaven opened horse faithful true war flame fire crowns robe'],
