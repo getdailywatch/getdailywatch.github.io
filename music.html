@@ -107,6 +107,12 @@ function draw(){
  try{localStorage.bmv=JSON.stringify(pl)}catch(e){}
 }
 let yt,ready=false,bad=0;
+// The Scripture is already on the videos, so YouTube's automatic captions are turned off when a video starts and when the sound is muted
+// or turned back on (YouTube turns them on by itself then). After that the CC button works as usual.
+let quietFor=0,wasMuted=null,seen='';
+setInterval(()=>{try{if(!ready||yt.getPlayerState()!=1)return;const m=yt.isMuted(),now=Date.now();
+ if(seen!=queue[at]||m!=wasMuted){seen=queue[at];wasMuted=m;quietFor=now+7000}
+ if(now<quietFor&&yt.getOptions().includes('captions'))yt.setOption('captions','track',{})}catch(e){}},400);
 function load(){const id=queue[at];if(ready)return yt.loadVideoById(id);if(yt)return;
  yt=1;window.onYouTubeIframeAPIReady=()=>{$('#screen').innerHTML='<div id="yt"></div>';
   yt=new YT.Player('yt',{videoId:id,playerVars:{autoplay:1,rel:0,playsinline:1,origin:location.origin},events:{
